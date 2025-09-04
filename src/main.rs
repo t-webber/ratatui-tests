@@ -1,3 +1,16 @@
+use std::env;
+mod hello_world;
+
+fn usage(name: &str) -> ! {
+    panic!("Usage: {name} <hello>")
+}
+
 fn main() {
-    println!("Hello, world!");
+    let mut argv = env::args();
+    let arg0 = argv.next().unwrap();
+    let Some(project) = argv.next() else { usage(&arg0) };
+    match project.as_str() {
+        "hello" => hello_world::main().unwrap(),
+        _ => usage(&arg0),
+    }
 }
