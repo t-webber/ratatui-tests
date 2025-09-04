@@ -9,6 +9,10 @@ use ratatui::crossterm::terminal::{
 use ratatui::prelude::CrosstermBackend;
 
 
+mod app;
+mod state;
+
+
 pub fn main() -> color_eyre::Result<()> {
     enable_raw_mode().unwrap();
     let mut stderr = io::stderr();
