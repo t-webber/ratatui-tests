@@ -1,9 +1,10 @@
 use std::env;
 mod counter;
 mod hello_world;
+mod json;
 
 fn usage(name: &str) -> ! {
-    panic!("Usage: {name} <hello|count>")
+    panic!("Usage: {name} <hello|count|json>")
 }
 
 fn main() {
@@ -13,6 +14,7 @@ fn main() {
     match project.as_str() {
         "hello" => hello_world::main().unwrap(),
         "count" => counter::main().unwrap(),
+        "json" => json::main().unwrap(),
         _ => usage(&arg0),
     }
 }
